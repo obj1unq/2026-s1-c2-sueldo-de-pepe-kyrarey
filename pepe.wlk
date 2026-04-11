@@ -6,21 +6,34 @@ object pepe {
 	var bonoPresentismo = bonoNulo
 	var bonoResultado = bonoNulo
 	var cantidadDeFaltas = 0
-	
-	method cantidadDeFaltas() { return cantidadDeFaltas }
-	
-	// faltan los métodos para poder cambiar la categoria, el bono por presentismo,
-	// el bono por resultados y la cantidad de faltas de Pepe. 
-	
-	method sueldoNeto() { return categoria.neto() }
-	method sueldo() {
-		return self.sueldoNeto() 
-			/* + el bono por presentismo */
-			/* + el bono por resultado */
-		
-		/* notar que todos los bonos entienden el mensaje monto(empleado)
-		 * en este caso ¿quién es el empleado?
-		 */ 
+
+
+	method categoria(_categoria){ //setter de categoria
+		categoria = _categoria
+	}
+
+	method bonoPresentismo() =  bonoPresentismo //getter de bono pres
+
+	method bonoPresentismo(_bonoPresentismo) { //setter de bono pres
+		bonoPresentismo = _bonoPresentismo
 	}
 	
+	method bonoResultado() = bonoResultado //getter de bono res
+
+	method bonoResultado(_bonoResultado){ //setter de bono res
+		bonoResultado = _bonoResultado
+	}
+
+	method cantidadDeFaltas() = cantidadDeFaltas //getter de faltas
+	
+	method cantidadDeFaltas(_cantidadDeFaltas) { //setter de faltas
+	  cantidadDeFaltas = _cantidadDeFaltas
+	}
+	
+	method sueldoNeto() { //devuelve el sueldo segun la categoria
+		return categoria.neto() 
+	}
+
+	method sueldo() = self.sueldoNeto() + bonoPresentismo.monto(self) + bonoResultado.monto(self)
+	//esta bien acceder al monto desde pepe asi?
 }

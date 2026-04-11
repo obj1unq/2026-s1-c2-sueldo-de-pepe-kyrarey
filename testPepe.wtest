@@ -1,20 +1,61 @@
 import pepe.*
+import sofia.*
+import roque.*
+import ernesto.*
 import bonos.*
 import categorias.*
 
+	// pepe.setCategoria(cadete)   por alguna razon no ejecuta correctamente estos test del ejercicio original ??
+	// pepe.setBonoResultado(bonoMontoFijo)
+	// pepe.setBonoPresentismo(bonoPresentismoNormal)
+	// pepe.setCantidadDeFaltas(3)
+		 
 describe "sueldo pepe" {
-	test "Test inicial 1" {
-		/* esta parte está comentada porque falta agregar los métodos
-		 * correspondientes en el objeto pepe. 
-		 * Descomentar las cuatro líneas que siguen para que el test funcione correctamente. 
-		 */
-//		pepe.setCategoria(cadete)
-//		pepe.setBonoResultado(bonoMontoFijo)
-//		pepe.setBonoPresentismo(bonoPresentismoNormal)
-//		pepe.setCantidadDeFaltas(3)
+	test "Test 1: cadete, bono monto fijo, presentismo normal, 3 faltas" {
+		pepe.categoria(cadete)
+		pepe.bonoResultado(bonoMontoFijo)
+		pepe.bonoPresentismo(bonoPresentismoNormal)
+		pepe.cantidadDeFaltas(3)
 		
 		assert.equals(20000 + 800 + 0, pepe.sueldo())
 	}
 
-	
+	test "Test 2: cadete, bono porcentaje, presentismo normal, 1 falta" {
+		pepe.categoria(cadete)
+		pepe.bonoResultado(bonoPorcentaje)
+		pepe.bonoPresentismo(bonoPresentismoNormal)
+		pepe.cantidadDeFaltas(1)
+		
+		assert.equals(23000, pepe.sueldo())
+	}
+}
+
+describe "sueldo roque" {
+	test "bono monto fijo" {
+		roque.bonoResultado(bonoMontoFijo)
+
+		assert.equals(37800, roque.sueldo())
+	}
+}
+
+describe "sueldo ernesto con pepe compañero" {
+	method initialize() {
+		medioTiempo.categoriaBase(cadete) //su compañero
+		pepe.categoria(medioTiempo)
+		pepe.bonoResultado(bonoPorcentaje)
+		pepe.bonoPresentismo(bonoPresentismoDemagogico)
+		pepe.cantidadDeFaltas(1)
+	}
+
+	test "Pepe: cadete de medio tiempo, bono porcentaje, presentismo demagogico, 1 falta" {
+	  	assert.equals(11500, pepe.sueldo())
+	}
+
+	test "Ernesto: pepe de compañero, presentismo ajuste" {
+
+		ernesto.bonoPresentismo(bonoPresentismoAjuste)
+		ernesto.compañero(pepe)
+
+		assert.equals(10100, ernesto.sueldo())
+  }
 }

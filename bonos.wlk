@@ -1,20 +1,18 @@
 // bono por resultados por porcentaje
 object bonoPorcentaje {
 	method monto(empleado) {
-		return empleado.sueldoNeto() * 10 / 100
+		return empleado.sueldoNeto() * 0.1
 	}
 }
 
 // bono por resultados de monto fijo
 object bonoMontoFijo {
-	method monto(empleado) {
-		return 800
-	}
+	method monto(empleado) = 800  //poner 800 como var seria innecesario segun enunciado
 }
 
 // agregar bonos por presentismo  
 object bonoPresentismoNormal {
-	const bonoPresentismoCompleto = 2000
+	const bonoPresentismoCompleto = 2000 //seria innecesario o no?
 	const bonoPresentismoParcial = 1000
 
 	method monto(empleado) {
@@ -55,8 +53,6 @@ object bonoPresentismoDemagogico {
  * (o "nada")
  */
 object bonoNulo {
-	method monto(empleado) {
-		return 0
-	} 
+	method monto(empleado) = 0
 }
 
